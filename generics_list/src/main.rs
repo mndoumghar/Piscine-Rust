@@ -13,7 +13,6 @@ fn main() {
 
     new_list_str.pop();
     println!("The size of the list is {}", new_list_str.len());
-
 }
 
 // And its output
