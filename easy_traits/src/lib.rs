@@ -18,7 +18,7 @@ impl AppendStrExt for String {
     }
 
      fn remove_punctuation_marks(&mut self) -> &mut Self {
-        self.retain(|c| !!matches!(c, '.' | ',' | '?' | '!'));
+        self.retain(|c| !matches!(c, '.' | ',' | '?' | '!'));
         self
     }
 } 
