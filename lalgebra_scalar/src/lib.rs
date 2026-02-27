@@ -34,6 +34,18 @@ impl Scalar for i32 {
     }
 }
 
+impl Scalar for u32 {
+    type Item = u32;
+
+    fn zero() -> Self{
+        0
+    }
+    fn one() -> Self{
+        1
+    }
+}
+
+
 impl Scalar for i64 {
     type Item = i64;
 
