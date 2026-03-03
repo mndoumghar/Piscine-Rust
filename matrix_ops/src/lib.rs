@@ -14,6 +14,7 @@ impl<const W: usize, const H: usize, T> From<[[T; W]; H]>
     }
 }
 
+
 impl<const W: usize, const H: usize, T> Add for Wrapper<W, H, T>
 where
     T: Copy + Add<Output = T>,
@@ -33,6 +34,7 @@ where
     }
 }
 
+
 impl<const W: usize, const H: usize, T> Sub for Wrapper<W, H, T>
 where
     T: Copy + Sub<Output = T>,
@@ -48,35 +50,7 @@ where
             }
         }
 
-Self(result)#[derive(Debug, Eq, PartialEq, Clone, Copy)]
-pub struct Wrapper<const W: usize,const H:usize, T>(pub Matrix<W, H, T>);
- use core::ops::{Mul,Sub, Add};
-
-impl<const W: usize,const H:usize, T> From<[[T; W]; H]> for Wrapper<W, H, T> {
-        Self([[T::default(); W]; H])
-
-}
-
-
-impl<const W: usize,const H:usize, T>  Add for Wrapper<W, H, T> {
-        Self([[T::default(); W]; H])
-
-}
-
-
-impl<const W: usize,const H:usize, T>  Sub for Wrapper<W, H, T> {
-        Self([[T::default(); W]; H])
-
-}
-
-impl<const S:usize, T> Mul for Wrapper<S, S, T> {
-
-}
-
-
-
-
-
+        Self(result)
     }
 }
 
