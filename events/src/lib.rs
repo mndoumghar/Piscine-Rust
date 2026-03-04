@@ -63,7 +63,7 @@ impl<'a> Event<'a> {
                 size: 30,
                 color: (255, 2, 22),
                 position: Position::Top,
-                content: format!("Duration: {}h {}m {}s", hours, minutes, seconds),
+                content: format!("You have {}H:{}M:{}S left before the registration ends", hours, minutes, seconds),
 }
             },
         Event:: Appointment(message) => Notification{
