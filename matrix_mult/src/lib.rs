@@ -1,9 +1,8 @@
 
-use std::iter::Sum;
-use std::ops::{Add, Mul};
+pub use std::iter::Sum;
+pub use std::ops::{Add, Mul};
 
-#[derive(Debug, Clone)]
-
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Matrix<T> (pub Vec<Vec<T>>);
 
 pub trait Scalar {
