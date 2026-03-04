@@ -1,0 +1,84 @@
+use std::{fmt, time::Duration};
+use colored::Colorize;
+#[derive(Debug, PartialEq, Clone, Copy)]
+pub enum Position {
+    Top,
+    Bottom,
+    Center,
+}
+
+#[derive(Debug, PartialEq, Clone)]
+pub struct Notification {
+    pub size: u32,
+    pub color: (u8, u8, u8),
+    pub position: Position,
+    pub content: String,
+}
+
+#[derive(Clone, Copy)]
+pub enum Event<'a> {
+    Remainder(&'a str),
+    Registration(Duration),
+    Appointment(&'a str),
+    Holiday,
+}
+
+impl fmt::Display for Notification {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        let position = match self.position {
+            Position::Top => "Top",
+            Position::Bottom => "Bottom", 
+            Position::Center => "Center",
+
+        };
+
+
+        write!(
+            f,
+            "({:?}, {}, {})",
+            position,
+            self.size,
+            self.content
+                .truecolor(self.color.0, self.color.1, self.color.2)
+        )
+
+
+    }
+}
+
+impl<'a> Event<'a> {
+    pub fn notify(self) -> Notification {     
+      match self {
+        Event:: Remainder(message) => Notification{
+                size: 50,
+                color: (50, 50, 50),
+                position: Position::Bottom,
+                content : message.to_owned(),
+            },
+        Event:: Registration(duration) => {
+            let hours = duration.as_secs() / 3600;
+            let minutes = (duration.as_secs() % 3600) / 60;
+            let seconds = duration.as_secs() % 60;
+           Notification {
+                size: 30,
+                color: (255, 2, 22),
+                position: Position::Top,
+                content: format!("Duration: {}h {}m {}s", hours, minutes, seconds),
+}
+            },
+        Event:: Appointment(message) => Notification{
+                size: 100,
+                color: (200, 200, 3),
+                position: Position::Center,
+                content : message.to_owned(),
+            },
+        Event::Holiday  => Notification{
+                size: 25,
+                color: (0, 255, 0),
+                position: Position::Top,
+                content : "Enjoy your holiday".to_owned(),
+            },
+
+      }
+    }
+}
