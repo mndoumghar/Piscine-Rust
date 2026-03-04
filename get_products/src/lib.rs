@@ -1,6 +1,10 @@
-pub fn get_products(arr: Vec<usize>) -> Vec<usize> {
+pub fn get_products(mut arr: Vec<usize>) -> Vec<usize> {
+    if arr.len() ==1 {
+        return vec![];
+    }
+    
     let mut res:Vec<usize> = Vec::new();
-    let mut mult = 1;
+    let mut mult;
     for num1 in arr.iter() {
         mult = 1;
          for num2 in arr.iter() {
