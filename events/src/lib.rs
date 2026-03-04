@@ -25,18 +25,12 @@ pub enum Event<'a> {
 
 impl fmt::Display for Notification {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        let position = match self.position {
-            Position::Top => "Top",
-            Position::Bottom => "Bottom", 
-            Position::Center => "Center",
-
-        };
 
 
         write!(
             f,
             "({:?}, {}, {})",
-            position,
+            self.position,
             self.size,
             self.content
                 .truecolor(self.color.0, self.color.1, self.color.2)
